@@ -1,0 +1,418 @@
+{
+    "schema_version": "1.0",
+    "generated_at": "2026-12-07T00:54:55",
+    "generator": "src/ablation_eval.py",
+    "source": "C:/Users/edual/Downloads/padel_solucao/data/trajetorias_completas.json",
+    "frames": 20000,
+    "duracao_s": 333.333,
+    "fps": 60.0,
+    "limites": {
+        "teleporte_m": 2.0,
+        "meio_campo_adverso_m": 0.5
+    },
+    "configuracoes": [
+        {
+            "id": "C0",
+            "nome": "Raw (baseline antigo)",
+            "descricao": "sem slots persistentes (vizinho mais proximo guloso), sem filtro de meio-campo, sem gates cinematicos, sem EMA e sem deadband",
+            "parametros": {
+                "slots_persistentes": false,
+                "filtro_meio_campo": false,
+                "limites_meio_campo": {
+                    "cam1_y_max": 10.5,
+                    "cam2_y_min": -10.5
+                },
+                "gate_associacao_m": 1000000.0,
+                "gate_metrico_m": 1000000.0,
+                "ema_posicao_alpha": 1.0,
+                "ema_velocidade_alpha": 1.0,
+                "deadband_m": 0.0
+            },
+            "slots": {
+                "A1": {
+                    "distancia_total_m": 356.56,
+                    "velocidade_maxima_kmh": 2147.9,
+                    "saltos_gt_2m": 5,
+                    "frames_meio_campo_adverso": 166,
+                    "frames_ativos": 19981,
+                    "trocas_identidade": null,
+                    "passo_maximo_m": 9.944
+                },
+                "A2": {
+                    "distancia_total_m": 347.25,
+                    "velocidade_maxima_kmh": 2307.72,
+                    "saltos_gt_2m": 9,
+                    "frames_meio_campo_adverso": 1077,
+                    "frames_ativos": 18873,
+                    "trocas_identidade": null,
+                    "passo_maximo_m": 10.684
+                },
+                "B1": {
+                    "distancia_total_m": 263.43,
+                    "velocidade_maxima_kmh": 753.36,
+                    "saltos_gt_2m": 1,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 20000,
+                    "trocas_identidade": null,
+                    "passo_maximo_m": 3.488
+                },
+                "B2": {
+                    "distancia_total_m": 351.0,
+                    "velocidade_maxima_kmh": 2378.73,
+                    "saltos_gt_2m": 3,
+                    "frames_meio_campo_adverso": 2,
+                    "frames_ativos": 18748,
+                    "trocas_identidade": null,
+                    "passo_maximo_m": 11.013
+                }
+            },
+            "totais": {
+                "distancia_total_m": 1318.24,
+                "velocidade_maxima_kmh": 2378.73,
+                "saltos_gt_2m": 18,
+                "frames_meio_campo_adverso": 1245
+            }
+        },
+        {
+            "id": "C1",
+            "nome": "Slots 2x2 sem filtro",
+            "descricao": "associacao por proximidade 2x2 com gate de 2.5 m, mas sem filtro de meio-campo",
+            "parametros": {
+                "slots_persistentes": true,
+                "filtro_meio_campo": false,
+                "limites_meio_campo": {
+                    "cam1_y_max": 10.5,
+                    "cam2_y_min": -10.5
+                },
+                "gate_associacao_m": 2.5,
+                "gate_metrico_m": 1000000.0,
+                "ema_posicao_alpha": 1.0,
+                "ema_velocidade_alpha": 1.0,
+                "deadband_m": 0.0
+            },
+            "slots": {
+                "A1": {
+                    "distancia_total_m": 302.03,
+                    "velocidade_maxima_kmh": 54.0,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 55,
+                    "frames_ativos": 19465,
+                    "trocas_identidade": 7,
+                    "passo_maximo_m": 0.25
+                },
+                "A2": {
+                    "distancia_total_m": 281.96,
+                    "velocidade_maxima_kmh": 59.74,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 1153,
+                    "frames_ativos": 18905,
+                    "trocas_identidade": 12,
+                    "passo_maximo_m": 0.277
+                },
+                "B1": {
+                    "distancia_total_m": 326.02,
+                    "velocidade_maxima_kmh": 222.65,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 18513,
+                    "trocas_identidade": 15,
+                    "passo_maximo_m": 1.031
+                },
+                "B2": {
+                    "distancia_total_m": 253.6,
+                    "velocidade_maxima_kmh": 95.87,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 19907,
+                    "trocas_identidade": 2,
+                    "passo_maximo_m": 0.444
+                }
+            },
+            "totais": {
+                "distancia_total_m": 1163.61,
+                "velocidade_maxima_kmh": 222.65,
+                "saltos_gt_2m": 0,
+                "frames_meio_campo_adverso": 1208
+            }
+        },
+        {
+            "id": "C2",
+            "nome": "Meio-campo puro",
+            "descricao": "filtro de meio-campo ativo, mas metricas euclidianas brutas (sem EMA e sem deadband)",
+            "parametros": {
+                "slots_persistentes": true,
+                "filtro_meio_campo": true,
+                "limites_meio_campo": {
+                    "cam1_y_max": 0.5,
+                    "cam2_y_min": -0.5
+                },
+                "gate_associacao_m": 2.5,
+                "gate_metrico_m": 1000000.0,
+                "ema_posicao_alpha": 1.0,
+                "ema_velocidade_alpha": 1.0,
+                "deadband_m": 0.0
+            },
+            "slots": {
+                "A1": {
+                    "distancia_total_m": 304.61,
+                    "velocidade_maxima_kmh": 50.43,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 19693,
+                    "trocas_identidade": 4,
+                    "passo_maximo_m": 0.233
+                },
+                "A2": {
+                    "distancia_total_m": 270.57,
+                    "velocidade_maxima_kmh": 59.74,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 17865,
+                    "trocas_identidade": 13,
+                    "passo_maximo_m": 0.277
+                },
+                "B1": {
+                    "distancia_total_m": 326.02,
+                    "velocidade_maxima_kmh": 222.65,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 18513,
+                    "trocas_identidade": 15,
+                    "passo_maximo_m": 1.031
+                },
+                "B2": {
+                    "distancia_total_m": 253.6,
+                    "velocidade_maxima_kmh": 95.87,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 19907,
+                    "trocas_identidade": 2,
+                    "passo_maximo_m": 0.444
+                }
+            },
+            "totais": {
+                "distancia_total_m": 1154.8,
+                "velocidade_maxima_kmh": 222.65,
+                "saltos_gt_2m": 0,
+                "frames_meio_campo_adverso": 0
+            }
+        },
+        {
+            "id": "C3",
+            "nome": "Pipeline final P0 (gate 0.25 m + EMA + deadband)",
+            "descricao": "meio-campo + gate de 0.25 m + EMA da posicao (alpha=0.5) + EMA da velocidade (alpha=0.25) + deadband de 0.005 m",
+            "parametros": {
+                "slots_persistentes": true,
+                "filtro_meio_campo": true,
+                "limites_meio_campo": {
+                    "cam1_y_max": 0.5,
+                    "cam2_y_min": -0.5
+                },
+                "gate_associacao_m": 2.5,
+                "gate_metrico_m": 0.25,
+                "ema_posicao_alpha": 0.5,
+                "ema_velocidade_alpha": 0.25,
+                "deadband_m": 0.005
+            },
+            "slots": {
+                "A1": {
+                    "distancia_total_m": 261.33,
+                    "velocidade_maxima_kmh": 21.56,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 19693,
+                    "trocas_identidade": 4,
+                    "passo_maximo_m": 0.129
+                },
+                "A2": {
+                    "distancia_total_m": 221.34,
+                    "velocidade_maxima_kmh": 21.5,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 17865,
+                    "trocas_identidade": 13,
+                    "passo_maximo_m": 0.212
+                },
+                "B1": {
+                    "distancia_total_m": 242.24,
+                    "velocidade_maxima_kmh": 26.32,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 18513,
+                    "trocas_identidade": 15,
+                    "passo_maximo_m": 0.822
+                },
+                "B2": {
+                    "distancia_total_m": 214.32,
+                    "velocidade_maxima_kmh": 24.62,
+                    "saltos_gt_2m": 0,
+                    "frames_meio_campo_adverso": 0,
+                    "frames_ativos": 19907,
+                    "trocas_identidade": 2,
+                    "passo_maximo_m": 0.301
+                }
+            },
+            "totais": {
+                "distancia_total_m": 939.23,
+                "velocidade_maxima_kmh": 26.32,
+                "saltos_gt_2m": 0,
+                "frames_meio_campo_adverso": 0
+            },
+            "intensidade": {
+                "limites_kmh": {
+                    "caminhada": [
+                        0.0,
+                        6.0
+                    ],
+                    "trote": [
+                        6.0,
+                        12.0
+                    ],
+                    "sprint": [
+                        12.0,
+                        null
+                    ]
+                },
+                "duracao_total_s": 333.333,
+                "slots": {
+                    "A1": {
+                        "caminhada": {
+                            "distancia_m": 162.09,
+                            "frames": 17245,
+                            "tempo_s": 287.42,
+                            "pct_distancia": 62.03,
+                            "pct_tempo": 87.57
+                        },
+                        "trote": {
+                            "distancia_m": 84.54,
+                            "frames": 2238,
+                            "tempo_s": 37.3,
+                            "pct_distancia": 32.35,
+                            "pct_tempo": 11.36
+                        },
+                        "sprint": {
+                            "distancia_m": 14.7,
+                            "frames": 210,
+                            "tempo_s": 3.5,
+                            "pct_distancia": 5.62,
+                            "pct_tempo": 1.07
+                        }
+                    },
+                    "A2": {
+                        "caminhada": {
+                            "distancia_m": 134.26,
+                            "frames": 15804,
+                            "tempo_s": 263.4,
+                            "pct_distancia": 60.66,
+                            "pct_tempo": 88.46
+                        },
+                        "trote": {
+                            "distancia_m": 71.0,
+                            "frames": 1842,
+                            "tempo_s": 30.7,
+                            "pct_distancia": 32.07,
+                            "pct_tempo": 10.31
+                        },
+                        "sprint": {
+                            "distancia_m": 16.09,
+                            "frames": 219,
+                            "tempo_s": 3.65,
+                            "pct_distancia": 7.27,
+                            "pct_tempo": 1.23
+                        }
+                    },
+                    "B1": {
+                        "caminhada": {
+                            "distancia_m": 129.77,
+                            "frames": 16011,
+                            "tempo_s": 266.85,
+                            "pct_distancia": 53.57,
+                            "pct_tempo": 86.49
+                        },
+                        "trote": {
+                            "distancia_m": 74.96,
+                            "frames": 1973,
+                            "tempo_s": 32.88,
+                            "pct_distancia": 30.94,
+                            "pct_tempo": 10.66
+                        },
+                        "sprint": {
+                            "distancia_m": 37.51,
+                            "frames": 529,
+                            "tempo_s": 8.82,
+                            "pct_distancia": 15.49,
+                            "pct_tempo": 2.86
+                        }
+                    },
+                    "B2": {
+                        "caminhada": {
+                            "distancia_m": 132.43,
+                            "frames": 17956,
+                            "tempo_s": 299.27,
+                            "pct_distancia": 61.79,
+                            "pct_tempo": 90.2
+                        },
+                        "trote": {
+                            "distancia_m": 62.75,
+                            "frames": 1678,
+                            "tempo_s": 27.97,
+                            "pct_distancia": 29.28,
+                            "pct_tempo": 8.43
+                        },
+                        "sprint": {
+                            "distancia_m": 19.14,
+                            "frames": 273,
+                            "tempo_s": 4.55,
+                            "pct_distancia": 8.93,
+                            "pct_tempo": 1.37
+                        }
+                    }
+                },
+                "total": {
+                    "caminhada": {
+                        "distancia_m": 558.54,
+                        "frames": 67016,
+                        "tempo_s": 1116.93,
+                        "pct_distancia": 59.47,
+                        "pct_tempo": 88.2
+                    },
+                    "trote": {
+                        "distancia_m": 293.24,
+                        "frames": 7731,
+                        "tempo_s": 128.85,
+                        "pct_distancia": 31.22,
+                        "pct_tempo": 10.18
+                    },
+                    "sprint": {
+                        "distancia_m": 87.44,
+                        "frames": 1231,
+                        "tempo_s": 20.52,
+                        "pct_distancia": 9.31,
+                        "pct_tempo": 1.62
+                    }
+                }
+            }
+        }
+    ],
+    "consistencia_com_telemetria": {
+        "consistente": true,
+        "deltas": {
+            "A1": {
+                "delta_distancia_m": 0.0,
+                "delta_vel_max_kmh": 0.0
+            },
+            "A2": {
+                "delta_distancia_m": 0.0,
+                "delta_vel_max_kmh": 0.0
+            },
+            "B1": {
+                "delta_distancia_m": 0.0,
+                "delta_vel_max_kmh": 0.0
+            },
+            "B2": {
+                "delta_distancia_m": 0.0,
+                "delta_vel_max_kmh": 0.0
+            }
+        }
+    }
+}

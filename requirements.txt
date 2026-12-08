@@ -1,0 +1,13 @@
+numpy>=2.2,<3
+opencv-python>=4.10
+matplotlib>=3.9
+ultralytics>=8.4
+
+# O build CUDA do torch deve ser instalado a parte, seguindo as instrucoes
+# oficiais de https://pytorch.org/ (este projeto foi validado com 2.5.1+cu121).
+torch>=2.5
+torchvision>=0.20
+
+# keras/tensorflow so sao necessarios se o modelo archive/rcpdel-action-v2.h5
+# for reintegrado. Nao e usado no pipeline atual (P0).
+# tensorflow>=2.16
